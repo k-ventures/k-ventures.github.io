@@ -161,6 +161,79 @@
   .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #000; color: #fff;
            padding: 10px 18px; border-radius: 999px; font-size: 14px; font-weight: 600; opacity: 0; transition: opacity .2s; pointer-events: none; }
   .toast.on { opacity: 1; }
+
+  /* 회차 카드 펼침 영역 · 캘린더 버튼 (PC 에서는 항상 펼쳐 둠) */
+  .session .more { display: block; }
+  .session .chev { display: none; }
+  .cal { margin-top: 12px; min-height: 36px; padding: 6px 14px; font-size: 13px; }
+  .session.past .cal { display: none; }
+  .mcta { display: none; }
+
+  /* ===================== 모바일 전용 (폭 720px 이하) ===================== */
+  @media (max-width: 720px) {
+    body { padding-bottom: 84px; }
+    .wrap { padding-top: 20px; }
+    .head .actions { display: none; }                 /* 지원 버튼은 아래 고정 바로 */
+    h1 { margin-top: 14px; }
+    .intro { font-size: 14px; }
+
+    /* 아래 고정 지원하기 바 */
+    .mcta { display: flex; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+            padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: rgba(255,255,255,.96);
+            backdrop-filter: blur(10px); border-top: 1px solid var(--line); }
+    .mcta .btn { min-height: 48px; }
+    .mcta .btn:first-child { flex: 1; }
+    .mcta .btn.ghost { flex: none; padding: 10px 18px; }
+    .toast { bottom: 96px; }
+
+    /* D-day 는 다음 일정 1장만 */
+    .ddays { margin-top: 20px; }
+    .dday:not(.first) { display: none; }
+    .dday { padding: 20px; }
+
+    .progress { padding: 14px 18px 16px; }
+    .progress .labels span:last-child { display: none; }
+
+    /* 숫자 카드: 가로로 넘겨 보는 한 줄 */
+    .kpis { display: grid; grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 42%;
+            overflow-x: auto; scroll-snap-type: x mandatory; margin: 12px -20px 0; padding: 0 20px; scrollbar-width: none; }
+    .kpis::-webkit-scrollbar { display: none; }
+    .kpi { scroll-snap-align: start; padding: 16px; }
+    .kpi .s { display: none; }
+
+    /* 탭: 스크롤해도 위에 붙어 있음 */
+    .tabs { position: sticky; top: 0; z-index: 15; background: rgba(255,255,255,.96); backdrop-filter: blur(10px);
+            margin: 28px -20px 0; padding: 10px 20px; border-bottom: 1px solid var(--line); }
+    .hint { margin-top: 10px; }
+    .hint .pc { display: none; }
+    .hint .mo { display: inline; }
+
+    /* 탭 패널 */
+    .panel { margin-top: 16px; touch-action: pan-y; }
+    .panel-head { gap: 12px; margin-bottom: 12px; }
+    .lead { min-width: 0; padding: 10px 14px; }
+
+    /* 회차: 제목·날짜만 보이는 한 줄, 누르면 펼침 */
+    .sessions { gap: 8px; }
+    .session { grid-template-columns: 46px 1fr 20px; gap: 12px; padding: 14px 16px; cursor: pointer; align-items: center; }
+    .session.next { border-width: 2px; }
+    .date { padding-right: 10px; }
+    .date .d { font-size: 24px; }
+    .date .w { display: none; }
+    .session .status { position: static; display: inline-block; margin-bottom: 4px; }
+    .session h3 { margin: 0; font-size: 15px; }
+    .session .more { display: none; margin-top: 8px; }
+    .session.open .more { display: block; }
+    .session .chev { display: block; width: 10px; height: 10px; border-right: 2px solid var(--ink-3); border-bottom: 2px solid var(--ink-3);
+                     transform: rotate(45deg); transition: transform .15s; justify-self: center; margin-top: -4px; }
+    .session.open .chev { transform: rotate(-135deg); margin-top: 4px; }
+    .session.open { align-items: start; }
+
+    /* 월별 표는 탭 내용과 겹치므로 모바일에서 숨김 */
+    #matrixBlock { display: none; }
+    section.block { margin-top: 40px; }
+  }
+  .hint .mo { display: none; }
 </style>
 </head>
 <body>
@@ -187,10 +260,10 @@
   <div class="kpis" id="kpis"></div>
 
   <div class="tabs" id="tabs" role="tablist" aria-label="프로그램"></div>
-  <p class="hint">탭을 눌러 프로그램별 일정과 리드를 확인하세요. 지난 일정은 흐리게, 다음 일정은 강조해서 보여 줍니다.</p>
+  <p class="hint"><span class="pc">탭을 눌러 프로그램별 일정과 리드를 확인하세요. 지난 일정은 흐리게, 다음 일정은 강조해서 보여 줍니다.</span><span class="mo">좌우로 밀어 프로그램을 바꾸고, 회차를 누르면 자세한 내용이 열려요.</span></p>
   <div class="panel" id="panel" role="tabpanel"></div>
 
-  <section class="block" aria-labelledby="matrixH">
+  <section class="block" id="matrixBlock" aria-labelledby="matrixH">
     <h2 id="matrixH">월별 한눈에 보기</h2>
     <p class="sub">프로그램마다 한 달에 한 번씩 열립니다.</p>
     <div class="card matrix-wrap"><table class="matrix" id="matrix"></table></div>
@@ -209,6 +282,10 @@
     <span>일정·장소는 학사일정과 연사 사정에 따라 바뀔 수 있으며, 변경 시 이 페이지에 반영됩니다.</span>
   </div>
 </footer>
+<div class="mcta" aria-label="지원">
+  <a class="btn" id="applyBtnM" href="#">지원하기</a>
+  <button class="btn ghost" id="shareBtnM" type="button">공유</button>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -301,15 +378,45 @@ const done = list.length - upcoming.length;
 
 /* 상단 */
 $("intro").textContent = CLUB.intro;
-const apply = $("applyBtn");
-if (CLUB.applyUrl) { apply.href = CLUB.applyUrl; apply.target = "_blank"; apply.rel = "noopener"; }
-else apply.addEventListener("click", (e) => { e.preventDefault(); toast("지원서 링크는 곧 공개됩니다"); });
-$("shareBtn").addEventListener("click", async () => {
-  try {
-    if (navigator.share) { await navigator.share({ title: document.title, url: location.href }); return; }
-    await navigator.clipboard.writeText(location.href); toast("링크를 복사했어요");
-  } catch (_) { /* 공유 취소 */ }
+/* 지원·공유 버튼: PC 상단과 모바일 하단 고정 바에 같은 동작 */
+["applyBtn", "applyBtnM"].forEach((id) => {
+  const a = $(id);
+  if (CLUB.applyUrl) { a.href = CLUB.applyUrl; a.target = "_blank"; a.rel = "noopener"; }
+  else a.addEventListener("click", (e) => { e.preventDefault(); toast("지원서 링크는 곧 공개됩니다"); });
 });
+["shareBtn", "shareBtnM"].forEach((id) => $(id).addEventListener("click", async () => {
+  const url = location.origin + location.pathname;   // 탭 해시는 빼고 첫 화면을 공유
+  try {
+    if (navigator.share) { await navigator.share({ title: document.title, url }); return; }
+    await navigator.clipboard.writeText(url); toast("링크를 복사했어요");
+  } catch (_) { /* 공유 취소 */ }
+}));
+const isMobile = () => window.matchMedia("(max-width: 720px)").matches;
+
+/* 캘린더에 추가: .ics 파일을 만들어 내려받게 함 (휴대폰에서는 캘린더 앱이 열림) */
+const DUR_H = { event: 3, talk: 2, ai: 2, book: 2 };   // 프로그램별 기본 진행 시간(시간)
+function addToCalendar(s) {
+  const [hh, mm] = s.time.split(":").map(Number);
+  const start = new Date(Date.UTC(s.d.getFullYear(), s.d.getMonth(), s.d.getDate(), hh - 9, mm)); // KST → UTC
+  const end = new Date(start.getTime() + (DUR_H[s.track] || 2) * 3600000);
+  const z = (d) => d.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
+  const esc = (v) => String(v).replace(/[\\;,]/g, (c) => "\\" + c).replace(/\n/g, "\\n");
+  const ics = [
+    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//K-Ventures//KO", "CALSCALE:GREGORIAN", "METHOD:PUBLISH",
+    "BEGIN:VEVENT",
+    `UID:kv-${s.date}-${s.track}@k-ventures.github.io`, `DTSTAMP:${z(new Date())}`,
+    `DTSTART:${z(start)}`, `DTEND:${z(end)}`,
+    `SUMMARY:${esc("[K-Ventures " + TRACKS[s.track].name + "] " + s.title)}`,
+    `DESCRIPTION:${esc(s.desc + "\n자세히: https://k-ventures.github.io/#" + s.track)}`,
+    `LOCATION:${esc(place(s))}`,
+    "END:VEVENT", "END:VCALENDAR"
+  ].join("\r\n");
+  const url = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
+  const a = document.createElement("a"); a.href = url; a.download = `k-ventures-${s.date}-${s.track}.ics`;
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+  toast("캘린더 파일을 내려받았어요");
+}
 function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("on"); setTimeout(() => t.classList.remove("on"), 1800); }
 
 /* D-day 카드 2개: 다음 일정, 그다음 일정 */
@@ -420,12 +527,29 @@ function renderPanel() {
     const body = el("div");
     const n = daysTo(s.d);
     body.append(el("span", "status", isPast ? "종료" : isNext ? (n === 0 ? "오늘" : "다음 · D-" + n) : (i + 1) + "회차"),
-                el("h3", null, s.title), el("p", "desc", s.desc));
+                el("h3", null, s.title));
+    const more = el("div", "more"); more.id = `more-${s.date}-${s.track}`;
     const info = el("div", "info");
-    info.append(el("span", null, s.time), el("span", null, place(s)));
+    info.append(el("span", null, `${WD[s.d.getDay()]}요일 ${s.time}`), el("span", null, place(s)));
     if ("speaker" in s) info.append(el("span", null, "연사 " + (s.speaker || "섭외 중")));
-    body.append(info);
-    c.append(date, body); grid.append(c);
+    const cal = el("button", "btn ghost cal", "캘린더에 추가"); cal.type = "button";
+    cal.addEventListener("click", (e) => { e.stopPropagation(); addToCalendar(s); });
+    more.append(el("p", "desc", s.desc), info, cal);
+    body.append(more);
+    const chev = el("span", "chev"); chev.setAttribute("aria-hidden", "true");
+    c.append(date, body, chev);
+
+    /* 모바일: 카드를 누르면 펼침/접힘. 다음 회차는 처음부터 펼쳐 둠 */
+    if (isNext) c.classList.add("open");
+    const sync = () => {
+      if (isMobile()) { c.tabIndex = 0; c.setAttribute("role", "button"); c.setAttribute("aria-expanded", String(c.classList.contains("open"))); c.setAttribute("aria-controls", more.id); }
+      else { c.removeAttribute("tabindex"); c.removeAttribute("role"); c.removeAttribute("aria-expanded"); c.removeAttribute("aria-controls"); }
+    };
+    const toggle = () => { if (!isMobile()) return; c.classList.toggle("open"); sync(); };
+    c.addEventListener("click", toggle);
+    c.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && e.target === c) { e.preventDefault(); toggle(); } });
+    sync();
+    grid.append(c);
   });
   panel.append(head, rule, grid);
 }
@@ -459,7 +583,25 @@ CLUB.about.forEach((a, i) => {
   $("about").append(c);
 });
 
-window.addEventListener("hashchange", () => { const k = location.hash.slice(1); if (keys.includes(k) && k !== current) select(k); });
+/* 모바일: 탭 패널을 좌우로 밀면 이전/다음 프로그램 */
+(function swipe() {
+  const panel = $("panel"); let x0 = null, y0 = null;
+  panel.addEventListener("touchstart", (e) => { const t = e.touches[0]; x0 = t.clientX; y0 = t.clientY; }, { passive: true });
+  panel.addEventListener("touchend", (e) => {
+    if (x0 == null) return;
+    const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; x0 = null;
+    if (Math.abs(dx) < 60 || Math.abs(dx) < Math.abs(dy) * 1.5) return;   // 세로 스크롤은 무시
+    const i = keys.indexOf(current), nk = keys[(i + (dx < 0 ? 1 : -1) + keys.length) % keys.length];
+    select(nk);
+    const tab = $("tab-" + nk); tab.scrollIntoView({ block: "nearest", inline: "center" });
+    /* 패널 머리가 화면 위로 올라가 있으면 새 프로그램의 처음이 탭 바로 아래 오도록 */
+    const tabsH = $("tabs").offsetHeight, top = $("panel").getBoundingClientRect().top;
+    if (top < tabsH) window.scrollBy({ top: top - tabsH - 8 });
+  }, { passive: true });
+})();
+window.matchMedia("(max-width: 720px)").addEventListener("change", () => renderPanel());
+
+window.addEventListener("hashchange",() => { const k = location.hash.slice(1); if (keys.includes(k) && k !== current) select(k); });
 renderTabs();
 renderPanel();
 </script>
