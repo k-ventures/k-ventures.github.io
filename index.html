@@ -3,201 +3,208 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>K-Ventures · KAIST 창업동아리 2027 봄학기</title>
-<meta name="description" content="KAIST 창업동아리 K-Ventures 소개와 2027년 3~6월 연사강연 · AI 스터디 · 독서모임 · 정기 행사 일정">
+<title>K-Ventures · KAIST 창업동아리 2027 봄학기 대시보드</title>
+<meta name="description" content="KAIST 창업동아리 K-Ventures 소개와 2027년 3~6월 정기 행사 · 연사강연 · AI 스터디 · 독서모임 일정">
 <meta name="theme-color" content="#ffffff">
 <style>
-  /* 톤앤매너: 흰 바탕 · 검정 타이포 · 큰 굵은 제목 · 알약(pill) 버튼 · 절제된 포인트 컬러 */
+  /* 톤앤매너(기존 유지): 흰 바탕 · 검정 굵은 타이포 · 알약 버튼 · 회색 카드 · 절제된 파란 포인트
+     레이아웃(레퍼런스): 배지+제목 → D-day 2장 → 진행 막대 → 지표 4장 → 프로그램 탭 */
   :root {
     --bg: #ffffff;
-    --surface: #f4f4f4;
+    --card: #f4f4f4;
+    --card-2: #ffffff;
+    --line: #e5e5e5;
+    --line-2: #d6d6d6;
     --ink: #000000;
     --ink-2: #555555;
     --ink-3: #8a8a8a;
-    --line: #e5e5e5;
-    --accent: #1a3fd6;
+    --accent-main: #1a3fd6;
     --c-event: #000000;
     --c-talk: #1a3fd6;
     --c-ai: #0a7d6b;
     --c-book: #b4441c;
-    --radius: 20px;
+    --r: 20px;
     --font: "Pretendard", "Pretendard Variable", -apple-system, BlinkMacSystemFont,
             "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", sans-serif;
   }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
   body {
-    margin: 0; background: var(--bg); color: var(--ink);
-    font-family: var(--font); font-size: 16px; line-height: 1.55;
-    letter-spacing: -0.01em; word-break: keep-all; overflow-wrap: anywhere;
+    margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font);
+    font-size: 15px; line-height: 1.6; letter-spacing: -0.01em; word-break: keep-all; overflow-wrap: anywhere;
   }
   a { color: inherit; }
-  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 32px 20px 0; }
+  .card { background: var(--card); border: 1px solid transparent; border-radius: var(--r); }
+  :focus-visible { outline: 2px solid var(--accent-main); outline-offset: 2px; }
 
-  /* 상단 바 */
-  header.top {
-    position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.92);
-    backdrop-filter: saturate(180%) blur(12px); border-bottom: 1px solid var(--line);
-  }
-  header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; }
-  .logo { font-weight: 800; font-size: 19px; letter-spacing: -0.02em; text-decoration: none; }
-  .logo span { color: var(--accent); }
-  nav.links { display: flex; gap: 22px; font-size: 14px; font-weight: 600; }
-  nav.links a { text-decoration: none; color: var(--ink-2); }
-  nav.links a:hover { color: var(--ink); }
-  @media (max-width: 640px) { nav.links { display: none; } }
-
-  /* 버튼 */
-  .btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-    min-height: 44px; padding: 10px 24px; border-radius: 999px; border: 1px solid var(--ink);
-    font: inherit; font-size: 15px; font-weight: 700; text-decoration: none; cursor: pointer;
-    background: var(--ink); color: #fff; transition: background .15s, color .15s;
-  }
+  /* 상단 */
+  .topline { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px;
+           background: var(--card); color: var(--accent-main); font-weight: 700; font-size: 14px; }
+  .badge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent-main); }
+  .meta { color: var(--ink-2); font-size: 14px; font-weight: 600; }
+  .head { display: flex; justify-content: space-between; gap: 20px; align-items: flex-start; }
+  .actions { display: flex; gap: 8px; flex: none; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 10px 24px;
+         border-radius: 999px; border: 1px solid var(--ink); font: inherit; font-size: 15px; font-weight: 700;
+         text-decoration: none; cursor: pointer; background: var(--ink); color: #fff; transition: background .15s, color .15s; }
   .btn:hover { background: #333; }
   .btn.ghost { background: transparent; color: var(--ink); }
   .btn.ghost:hover { background: var(--ink); color: #fff; }
-  .btn:focus-visible, .chip:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-  /* 히어로 */
-  .hero { padding: 64px 0 40px; }
-  .eyebrow { font-size: 14px; font-weight: 700; color: var(--accent); margin: 0 0 12px; }
-  .hero h1 { font-size: clamp(34px, 7vw, 64px); line-height: 1.12; font-weight: 800; letter-spacing: -0.035em; margin: 0 0 18px; }
-  .hero p.lead { font-size: clamp(16px, 2.4vw, 19px); color: var(--ink-2); max-width: 640px; margin: 0 0 28px; }
-  .hero .cta { display: flex; gap: 10px; flex-wrap: wrap; }
-
-  /* 지표 타일 */
-  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 8px 0 0; }
-  .kpi { background: var(--surface); border-radius: var(--radius); padding: 22px 20px; }
-  .kpi .n { font-size: clamp(28px, 4.5vw, 40px); font-weight: 800; letter-spacing: -0.03em; line-height: 1; }
-  .kpi .l { font-size: 13px; color: var(--ink-2); margin-top: 8px; font-weight: 600; }
-  @media (max-width: 720px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
-
-  section { padding: 56px 0 8px; }
-  h2 { font-size: clamp(26px, 4.4vw, 38px); font-weight: 800; letter-spacing: -0.03em; margin: 0 0 8px; line-height: 1.2; }
-  .sub { color: var(--ink-2); margin: 0 0 24px; }
-
-  /* 다음 일정 */
-  .next {
-    background: var(--ink); color: #fff; border-radius: 28px; padding: 28px;
-    display: grid; grid-template-columns: auto 1fr auto; gap: 24px; align-items: center;
+  h1 { font-size: clamp(30px, 5.6vw, 48px); line-height: 1.15; font-weight: 800; letter-spacing: -0.035em; margin: 18px 0 8px; }
+  .subtitle { font-size: clamp(16px, 2.4vw, 19px); font-weight: 700; color: var(--ink-2); margin: 0 0 12px; }
+  .intro { color: var(--ink-2); margin: 0 0 16px; max-width: 760px; }
+  .slogan { display: inline-block; padding: 9px 20px; border: 1.5px solid var(--ink); border-radius: 999px; font-weight: 800; }
+  .slogan em { font-style: normal; color: var(--accent-main); }
+  @media (max-width: 720px) {
+    .head { flex-direction: column; }
+    .actions { width: 100%; } .actions .btn { flex: 1; }
   }
-  .next .dday { font-size: clamp(40px, 8vw, 64px); font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
-  .next .what .k { font-size: 13px; font-weight: 700; opacity: .7; margin-bottom: 6px; }
-  .next .what .t { font-size: clamp(19px, 3vw, 24px); font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; }
-  .next .what .m { font-size: 14px; opacity: .8; margin-top: 6px; }
-  .next .btn { background: #fff; color: #000; border-color: #fff; }
-  .next .btn:hover { background: #ddd; }
-  @media (max-width: 720px) { .next { grid-template-columns: 1fr; gap: 14px; padding: 24px; } }
 
-  /* 소개 카드 */
+  /* D-day 카드 */
+  .ddays { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 28px; }
+  .dday { display: flex; gap: 18px; align-items: center; padding: 22px 24px; }
+  .dday.first { background: var(--ink); color: #fff; }
+  .dday.first .m { color: #c9c9c9; }
+  .dday.first .k { color: #fff !important; opacity: .75; }
+  .dday .n { font-size: clamp(32px, 5vw, 44px); font-weight: 800; letter-spacing: -0.04em; line-height: 1; flex: none; min-width: 3.4ch; }
+  .dday .k { font-size: 12px; font-weight: 800; margin-bottom: 2px; }
+  .dday .t { font-weight: 800; font-size: 16px; line-height: 1.35; }
+  .dday .m { font-size: 13px; color: var(--ink-2); margin-top: 4px; }
+  @media (max-width: 720px) { .ddays { grid-template-columns: 1fr; } }
+
+  /* 진행 막대 */
+  .progress { margin-top: 12px; padding: 16px 24px 18px; }
+  .progress .labels { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--ink-2); font-weight: 700; }
+  .progress .labels span:nth-child(2) { text-align: center; }
+  .progress .labels span:last-child { text-align: right; }
+  .bar { height: 8px; background: #e2e2e2; border-radius: 99px; margin-top: 10px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--accent-main); border-radius: 99px; min-width: 8px; }
+
+  /* 지표 */
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 12px; }
+  .kpi { padding: 20px 22px; min-width: 0; }
+  .kpi .n { font-size: clamp(26px, 4vw, 36px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+  .kpi .n small { font-size: 14px; font-weight: 700; color: var(--ink-2); margin-left: 2px; }
+  .kpi .l { font-size: 13px; font-weight: 700; margin-top: 8px; }
+  .kpi .s { font-size: 12px; color: var(--ink-3); margin-top: 2px; }
+  @media (max-width: 860px) { .kpis { grid-template-columns: repeat(2, 1fr); } }
+
+  /* 탭 */
+  .tabs { display: flex; gap: 8px; margin-top: 36px; overflow-x: auto; padding: 2px 2px 4px; scrollbar-width: none; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab { flex: none; min-height: 42px; padding: 8px 20px; border-radius: 999px; border: 1px solid var(--line-2);
+         background: #fff; color: var(--ink-2); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+         display: inline-flex; align-items: center; gap: 8px; }
+  .tab:hover { border-color: var(--ink); color: var(--ink); }
+  .tab .dot { width: 8px; height: 8px; border-radius: 50%; }
+  .tab[aria-selected="true"] { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .tab[aria-selected="true"] .dot { background: #fff !important; }
+  .hint { font-size: 12px; color: var(--ink-3); margin: 8px 0 0; }
+
+  /* 탭 패널 */
+  .panel { margin-top: 24px; }
+  .panel-head { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: end; margin-bottom: 16px; }
+  .panel-head h2 { margin: 0; font-size: clamp(24px, 3.8vw, 34px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.2; }
+  .panel-head p { margin: 6px 0 0; color: var(--ink-2); }
+  .lead { display: flex; gap: 12px; align-items: center; padding: 12px 18px; min-width: 220px; }
+  .avatar { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; flex: none; background: #fff; }
+  .lead .k { font-size: 11px; color: var(--ink-3); font-weight: 700; }
+  .lead b { display: block; font-size: 15px; line-height: 1.3; }
+  .lead span.r { font-size: 12px; color: var(--ink-2); }
+  @media (max-width: 720px) { .panel-head { grid-template-columns: 1fr; } }
+
+  .rule { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .pill { font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 999px; background: #fff; border: 1px solid var(--line-2); color: var(--ink-2); }
+
+  .sessions { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  @media (max-width: 720px) { .sessions { grid-template-columns: 1fr; } }
+  .session { padding: 20px 22px; display: grid; grid-template-columns: 58px 1fr; gap: 16px; position: relative; }
+  .session.next { background: #fff; border: 2px solid var(--accent); }
+  .session.past { opacity: .45; }
+  .date { text-align: center; border-right: 1px solid var(--line-2); padding-right: 14px; }
+  .date .mo { font-size: 12px; font-weight: 800; color: var(--accent); }
+  .date .d { font-size: 30px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+  .date .w { font-size: 12px; color: var(--ink-3); font-weight: 600; }
+  .session .status { position: absolute; top: 16px; right: 16px; font-size: 11px; font-weight: 800; padding: 3px 10px; border-radius: 999px;
+                     background: #fff; color: var(--ink-2); border: 1px solid var(--line-2); }
+  .session.next .status { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .session h3 { margin: 0 70px 4px 0; font-size: 16px; line-height: 1.4; letter-spacing: -0.02em; }
+  .session .desc { margin: 0 0 8px; color: var(--ink-2); font-size: 14px; }
+  .session .info { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: var(--ink-3); font-weight: 600; }
+  .session .info span::before { content: "· "; }
+  .session .info span:first-child::before { content: ""; }
+
+  /* 한눈에 · 소개 */
+  section.block { margin-top: 56px; }
+  section.block > h2 { font-size: clamp(22px, 3.4vw, 30px); font-weight: 800; letter-spacing: -0.03em; margin: 0 0 4px; }
+  section.block > p.sub { color: var(--ink-2); margin: 0 0 16px; font-size: 14px; }
   .about { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-  .about .card { background: var(--surface); border-radius: var(--radius); padding: 26px 22px; }
-  .about .card .num { font-size: 13px; font-weight: 800; color: var(--accent); }
-  .about .card h3 { font-size: 20px; margin: 10px 0 8px; letter-spacing: -0.02em; }
-  .about .card p { margin: 0; color: var(--ink-2); font-size: 15px; }
-  @media (max-width: 820px) { .about { grid-template-columns: 1fr; } }
+  .about .card { padding: 24px 22px; }
+  .about .num { font-size: 13px; font-weight: 800; color: var(--accent-main); }
+  .about h3 { margin: 8px 0 6px; font-size: 19px; letter-spacing: -0.02em; }
+  .about p { margin: 0; color: var(--ink-2); font-size: 14px; }
+  @media (max-width: 760px) { .about { grid-template-columns: 1fr; } }
 
-  /* 필터 칩 */
-  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 20px; }
-  .chip {
-    min-height: 40px; padding: 8px 18px; border-radius: 999px; border: 1px solid var(--line);
-    background: #fff; font: inherit; font-size: 14px; font-weight: 700; color: var(--ink-2); cursor: pointer;
-    display: inline-flex; align-items: center; gap: 8px;
-  }
-  .chip[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
-  .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex: none; }
+  .matrix-wrap { overflow-x: auto; }
+  table.matrix { width: 100%; border-collapse: separate; border-spacing: 0; min-width: 560px; font-size: 13px; }
+  .matrix th, .matrix td { padding: 14px 16px; text-align: left; border-bottom: 1px solid #e2e2e2; vertical-align: top; }
+  .matrix thead th { color: var(--ink-3); font-weight: 700; font-size: 12px; }
+  .matrix tbody th { font-weight: 800; white-space: nowrap; }
+  .matrix tbody tr:last-child th, .matrix tbody tr:last-child td { border-bottom: 0; }
+  .matrix td b { display: block; font-size: 12px; color: var(--ink-3); font-weight: 700; }
+  .matrix td.past { opacity: .45; }
 
-  /* 월별 일정 */
-  .months { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-  @media (max-width: 1000px) { .months { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 600px) { .months { grid-template-columns: 1fr; } }
-  .month { border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 18px; min-width: 0; }
-  .month h3 { margin: 0 0 14px; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; display: flex; align-items: baseline; gap: 8px; }
-  .month h3 small { font-size: 13px; color: var(--ink-3); font-weight: 600; }
-  .ev { display: grid; grid-template-columns: 50px 1fr; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
-  .ev:first-of-type { border-top: 0; padding-top: 0; }
-  .ev.past { opacity: .45; }
-  .ev .d { text-align: center; }
-  .ev .d b { display: block; font-size: 22px; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; }
-  .ev .d span { font-size: 12px; color: var(--ink-3); font-weight: 600; }
-  .ev .tag { font-size: 12px; font-weight: 800; display: inline-flex; align-items: center; gap: 6px; }
-  .ev .ti { font-weight: 700; font-size: 15px; line-height: 1.4; margin: 3px 0 2px; }
-  .ev .me { font-size: 13px; color: var(--ink-2); }
-  .empty { color: var(--ink-3); font-size: 14px; padding: 6px 0; }
-
-  /* 트랙 & 리드 */
-  .tracks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-  @media (max-width: 1000px) { .tracks { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 600px) { .tracks { grid-template-columns: 1fr; } }
-  .track { background: var(--surface); border-radius: var(--radius); padding: 24px 22px; display: flex; flex-direction: column; gap: 10px; }
-  .track .bar { width: 32px; height: 4px; border-radius: 2px; }
-  .track h3 { margin: 0; font-size: 20px; letter-spacing: -0.02em; }
-  .track p { margin: 0; color: var(--ink-2); font-size: 14px; }
-  .track .sched { font-size: 13px; font-weight: 700; }
-  .lead { margin-top: auto; padding-top: 14px; border-top: 1px solid #dcdcdc; display: flex; align-items: center; gap: 12px; }
-  .avatar { width: 40px; height: 40px; border-radius: 50%; background: #fff; display: grid; place-items: center; font-weight: 800; font-size: 15px; flex: none; }
-  .lead .who { min-width: 0; }
-  .lead .who b { display: block; font-size: 15px; }
-  .lead .who span { font-size: 12px; color: var(--ink-2); }
-  .tbd { color: var(--ink-3) !important; font-style: normal; }
-
-  footer { margin-top: 64px; padding: 32px 0 48px; border-top: 1px solid var(--line); color: var(--ink-3); font-size: 13px; }
-  footer .row { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #000; color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 14px; font-weight: 600; opacity: 0; transition: opacity .2s; pointer-events: none; }
+  footer { margin: 64px 0 0; padding: 28px 0 44px; border-top: 1px solid var(--line); color: var(--ink-3); font-size: 13px; }
+  footer .wrap { padding-top: 0; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #000; color: #fff;
+           padding: 10px 18px; border-radius: 999px; font-size: 14px; font-weight: 600; opacity: 0; transition: opacity .2s; pointer-events: none; }
   .toast.on { opacity: 1; }
 </style>
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
-    <a class="logo" href="#">K-<span>Ventures</span></a>
-    <nav class="links" aria-label="바로가기">
-      <a href="#about">소개</a><a href="#schedule">일정</a><a href="#team">운영진</a>
-    </nav>
-  </div>
-</header>
-
 <main class="wrap">
-  <div class="hero">
-    <p class="eyebrow">KAIST 창업동아리 · 2027 봄학기 신입 모집</p>
-    <h1>아이디어를<br>회사로 만드는 곳.</h1>
-    <p class="lead" id="tagline"></p>
-    <div class="cta">
+  <div class="head">
+    <div>
+      <div class="topline">
+        <span class="badge">KAIST 창업동아리</span>
+        <span class="meta">2027 봄학기 · 신입 모집 · 3월 – 6월</span>
+      </div>
+      <h1>K-Ventures 봄학기 대시보드</h1>
+      <p class="subtitle">동아리 소개 · 정기 행사 · 연사강연 · AI 스터디 · 독서모임을 한곳에서</p>
+    </div>
+    <div class="actions">
       <a class="btn" id="applyBtn" href="#">지원하기</a>
       <button class="btn ghost" id="shareBtn" type="button">링크 공유</button>
     </div>
   </div>
+  <p class="intro" id="intro"></p>
+  <span class="slogan">아이디어에서, <em>회사로</em></span>
 
+  <div class="ddays" id="ddays"></div>
+  <div class="card progress" id="progress"></div>
   <div class="kpis" id="kpis"></div>
 
-  <section aria-labelledby="nextH">
-    <h2 id="nextH" class="sr" style="position:absolute;left:-9999px">다음 일정</h2>
-    <div class="next" id="next"></div>
+  <div class="tabs" id="tabs" role="tablist" aria-label="프로그램"></div>
+  <p class="hint">탭을 눌러 프로그램별 일정과 리드를 확인하세요. 지난 일정은 흐리게, 다음 일정은 강조해서 보여 줍니다.</p>
+  <div class="panel" id="panel" role="tabpanel"></div>
+
+  <section class="block" aria-labelledby="matrixH">
+    <h2 id="matrixH">월별 한눈에 보기</h2>
+    <p class="sub">프로그램마다 한 달에 한 번씩 열립니다.</p>
+    <div class="card matrix-wrap"><table class="matrix" id="matrix"></table></div>
   </section>
 
-  <section id="about" aria-labelledby="aboutH">
+  <section class="block" aria-labelledby="aboutH">
     <h2 id="aboutH">K-Ventures는</h2>
     <p class="sub">KAIST 학생들이 문제를 찾고, 팀을 꾸리고, 직접 만들어 보는 창업동아리입니다.</p>
-    <div class="about" id="aboutCards"></div>
-  </section>
-
-  <section id="schedule" aria-labelledby="schedH">
-    <h2 id="schedH">2027년 3월 – 6월 일정</h2>
-    <p class="sub">프로그램마다 월 1회. 보고 싶은 프로그램만 골라 보세요.</p>
-    <div class="chips" id="chips" role="group" aria-label="프로그램 필터"></div>
-    <div class="months" id="months"></div>
-  </section>
-
-  <section id="team" aria-labelledby="teamH">
-    <h2 id="teamH">프로그램 & 리드</h2>
-    <p class="sub">각 프로그램은 운영진 한 명이 리드합니다. 궁금한 점은 리드에게 바로 물어보세요.</p>
-    <div class="tracks" id="tracks"></div>
+    <div class="about" id="about"></div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap row">
+  <div class="wrap">
     <span>© 2027 K-Ventures, KAIST</span>
     <span>일정·장소는 학사일정과 연사 사정에 따라 바뀔 수 있으며, 변경 시 이 페이지에 반영됩니다.</span>
   </div>
@@ -207,9 +214,8 @@
 <script>
 /* ===================== 여기만 고치면 됩니다 ===================== */
 const CLUB = {
-  tagline: "연사강연으로 시야를 넓히고, AI 스터디로 만들고, 독서모임으로 생각을 다듬습니다. 한 학기 동안 매달 한 번씩, 함께 성장해요.",
-  applyUrl: "",            // 지원서 링크 (예: 구글폼). 비워두면 '준비 중' 안내
-  contact: "",             // 문의처 (예: 인스타그램 링크·이메일)
+  intro: "연사강연으로 시야를 넓히고, AI 스터디로 직접 만들고, 독서모임으로 생각을 다듬습니다. 정기 행사에서는 동아리 전체가 팀을 꾸려 아이디어를 실제 제품으로 밀어붙입니다. 네 가지 프로그램이 매달 한 번씩, 한 학기 동안 이어집니다.",
+  applyUrl: "",            // 지원서 링크 (예: 구글폼). 비워두면 '곧 공개' 안내
   about: [
     { h: "배우기", p: "현업 창업자·투자자 강연과 독서모임으로 창업의 큰 그림을 익힙니다." },
     { h: "만들기", p: "AI 스터디와 아이디어톤에서 실제로 돌아가는 MVP를 직접 만듭니다." },
@@ -217,43 +223,59 @@ const CLUB = {
   ]
 };
 
-/* 프로그램(트랙)별 리드. name 을 실제 운영진 이름으로 바꾸세요. */
+/* 프로그램(탭)별 정보와 리드. lead.name 을 실제 운영진 이름으로 바꾸세요. */
 const TRACKS = {
-  event: { name: "정기 행사",  color: "var(--c-event)", sched: "월 1회 · 주말 또는 수요일",
-           desc: "OT, 아이디어톤, 스타트업 탐방, 데모데이까지 동아리 전체가 함께하는 행사.",
+  event: { name: "정기 행사", color: "var(--c-event)", rule: ["월 1회", "수요일 저녁 또는 토요일", "전 회원 참여"],
+           desc: "OT부터 아이디어톤, 스타트업 탐방, 데모데이까지 동아리 전체가 함께하는 행사입니다.",
            lead: { name: "", role: "회장 · 행사 총괄" } },
-  talk:  { name: "연사강연",   color: "var(--c-talk)",  sched: "월 1회 · 목요일 19:00",
-           desc: "창업자·투자자·딥테크 연구자를 초청해 듣고 묻는 시간.",
+  talk:  { name: "연사강연", color: "var(--c-talk)", rule: ["월 1회", "목요일 19:00", "강연 60분 + Q&A 30분"],
+           desc: "창업자·투자자·딥테크 연구자를 초청해 직접 듣고 묻는 시간입니다.",
            lead: { name: "", role: "대외협력팀장" } },
-  ai:    { name: "AI 스터디",  color: "var(--c-ai)",    sched: "월 1회 · 화요일 19:00",
-           desc: "LLM·에이전트·RAG를 직접 써 보며 아이디어를 프로토타입으로 만드는 실습.",
+  ai:    { name: "AI 스터디", color: "var(--c-ai)", rule: ["월 1회", "화요일 19:00", "노트북 지참 · 실습"],
+           desc: "LLM·에이전트·RAG를 직접 써 보며 아이디어를 프로토타입으로 만드는 실습 스터디입니다.",
            lead: { name: "", role: "학술팀장" } },
-  book:  { name: "독서모임",   color: "var(--c-book)",  sched: "월 1회 · 금요일 19:00",
+  book:  { name: "독서모임", color: "var(--c-book)", rule: ["월 1회", "금요일 19:00", "발제 1명 + 자유 토론"],
            desc: "한 달에 한 권, 창업·경영 고전을 읽고 우리 팀의 언어로 토론합니다.",
            lead: { name: "", role: "문화팀장" } }
 };
 
 /* 일정. date 는 YYYY-MM-DD. place 를 비워두면 '장소 추후 공지' 로 표시 */
 const SESSIONS = [
-  { track: "event", date: "2027-03-10", time: "19:00", title: "신입 OT & 동아리 설명회", place: "" },
-  { track: "ai",    date: "2027-03-16", time: "19:00", title: "LLM 기초와 프롬프트 설계", place: "" },
-  { track: "talk",  date: "2027-03-25", time: "19:00", title: "창업 첫 1년, 무엇을 먼저 할까", place: "" },
-  { track: "book",  date: "2027-03-26", time: "19:00", title: "『제로 투 원』 피터 틸", place: "" },
+  { track: "event", date: "2027-03-10", time: "19:00", title: "신입 OT & 동아리 설명회", place: "",
+    desc: "동아리·운영진·프로그램 소개, 한 학기 계획 안내, 신입 팀 매칭 예고." },
+  { track: "event", date: "2027-04-03", time: "10:00", title: "창업 아이디어톤 (하루 해커톤)", place: "",
+    desc: "팀 구성 → 문제 정의 → 프로토타입 → 5분 피칭까지 하루 안에. 우수 팀 시상." },
+  { track: "event", date: "2027-05-15", time: "14:00", title: "스타트업 현장 탐방 & 대표 Q&A", place: "",
+    desc: "초기 스타트업 사무실을 방문해 일하는 방식을 보고 대표와 직접 대화합니다." },
+  { track: "event", date: "2027-06-09", time: "18:30", title: "데모데이 & 종강 네트워킹", place: "",
+    desc: "한 학기 프로젝트 발표, 선배 창업자 피드백, 종강 네트워킹." },
 
-  { track: "event", date: "2027-04-03", time: "10:00", title: "창업 아이디어톤 (하루 해커톤)", place: "" },
-  { track: "ai",    date: "2027-04-13", time: "19:00", title: "AI 에이전트로 MVP 하루 만에 만들기", place: "" },
-  { track: "talk",  date: "2027-04-29", time: "19:00", title: "VC는 초기 팀의 무엇을 보는가", place: "" },
-  { track: "book",  date: "2027-04-30", time: "19:00", title: "『린 스타트업』 에릭 리스", place: "" },
+  { track: "talk", date: "2027-03-25", time: "19:00", title: "창업 첫 1년, 무엇을 먼저 할까", place: "", speaker: "",
+    desc: "팀 빌딩, 첫 고객 찾기, 법인 설립까지 초기 창업자가 겪는 실제 순서." },
+  { track: "talk", date: "2027-04-29", time: "19:00", title: "VC는 초기 팀의 무엇을 보는가", place: "", speaker: "",
+    desc: "시드 투자 심사에서 실제로 묻는 질문과 피칭 자료의 핵심." },
+  { track: "talk", date: "2027-05-27", time: "19:00", title: "연구실 기술로 창업하기: 딥테크 스타트업", place: "", speaker: "",
+    desc: "논문·특허를 제품으로 바꾸는 과정, 교원·학생 창업 지원 제도." },
+  { track: "talk", date: "2027-06-03", time: "19:00", title: "실패에서 배운 것: 피벗 이야기", place: "", speaker: "",
+    desc: "방향을 바꿔 살아남은 팀의 이야기와 그 판단 기준." },
 
-  { track: "ai",    date: "2027-05-11", time: "19:00", title: "내 데이터로 RAG 서비스 만들기", place: "" },
-  { track: "event", date: "2027-05-15", time: "14:00", title: "스타트업 현장 탐방 & 대표 Q&A", place: "" },
-  { track: "talk",  date: "2027-05-27", time: "19:00", title: "연구실 기술로 창업하기: 딥테크 스타트업", place: "" },
-  { track: "book",  date: "2027-05-28", time: "19:00", title: "『하드씽』 벤 호로위츠", place: "" },
+  { track: "ai", date: "2027-03-16", time: "19:00", title: "LLM 기초와 프롬프트 설계", place: "",
+    desc: "LLM의 작동 원리와 좋은 프롬프트의 구조. 각자 아이디어 하나를 AI로 검증해 봅니다." },
+  { track: "ai", date: "2027-04-13", time: "19:00", title: "AI 에이전트로 MVP 하루 만에 만들기", place: "",
+    desc: "코딩 에이전트로 랜딩 페이지와 간단한 웹앱을 직접 만들어 배포합니다." },
+  { track: "ai", date: "2027-05-11", time: "19:00", title: "내 데이터로 RAG 서비스 만들기", place: "",
+    desc: "문서를 검색해 답하는 챗봇을 만들고 정확도를 높이는 방법을 실습합니다." },
+  { track: "ai", date: "2027-06-01", time: "19:00", title: "AI 프로토타입 데모 공유회", place: "",
+    desc: "한 학기 동안 만든 AI 프로토타입을 3분씩 시연하고 피드백을 주고받습니다." },
 
-  { track: "ai",    date: "2027-06-01", time: "19:00", title: "AI 프로토타입 데모 공유회", place: "" },
-  { track: "talk",  date: "2027-06-03", time: "19:00", title: "실패에서 배운 것: 피벗 이야기", place: "" },
-  { track: "book",  date: "2027-06-04", time: "19:00", title: "『아이디어 불패의 법칙』 알베르토 사보이아", place: "" },
-  { track: "event", date: "2027-06-09", time: "18:30", title: "데모데이 & 종강 네트워킹", place: "" }
+  { track: "book", date: "2027-03-26", time: "19:00", title: "『제로 투 원』 피터 틸", place: "",
+    desc: "경쟁이 아닌 독점을 만드는 법 — 우리 아이디어는 '0에서 1'인가?" },
+  { track: "book", date: "2027-04-30", time: "19:00", title: "『린 스타트업』 에릭 리스", place: "",
+    desc: "만들기-측정-학습 루프 — 가장 작은 실험은 무엇일까?" },
+  { track: "book", date: "2027-05-28", time: "19:00", title: "『하드씽』 벤 호로위츠", place: "",
+    desc: "쉬운 답이 없는 순간의 의사결정 — 팀과 리더십." },
+  { track: "book", date: "2027-06-04", time: "19:00", title: "『아이디어 불패의 법칙』 알베르토 사보이아", place: "",
+    desc: "될 아이디어를 미리 가려내는 '프리토타입' 실험법." }
 ];
 /* =============================================================== */
 
@@ -267,117 +289,179 @@ function el(tag, cls, text) {
   return e;
 }
 function parse(s) { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); }
-function today() { const t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); }
-function leadName(t) { return t.lead.name || "미정"; }
+const now = (() => { const t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); })();
+const daysTo = (d) => Math.round((d - now) / 86400000);
+const fmt = (d) => `${d.getMonth() + 1}월 ${d.getDate()}일 (${WD[d.getDay()]})`;
+const leadName = (t) => t.lead.name || "미정";
+const place = (s) => s.place || "장소 추후 공지";
 
 const list = SESSIONS.map((s) => ({ ...s, d: parse(s.date) })).sort((a, b) => a.d - b.d);
-const now = today();
-let filter = "all";
+const upcoming = list.filter((s) => s.d >= now);
+const done = list.length - upcoming.length;
 
-/* 히어로 */
-$("tagline").textContent = CLUB.tagline;
+/* 상단 */
+$("intro").textContent = CLUB.intro;
 const apply = $("applyBtn");
 if (CLUB.applyUrl) { apply.href = CLUB.applyUrl; apply.target = "_blank"; apply.rel = "noopener"; }
 else apply.addEventListener("click", (e) => { e.preventDefault(); toast("지원서 링크는 곧 공개됩니다"); });
-
 $("shareBtn").addEventListener("click", async () => {
-  const data = { title: document.title, url: location.href };
   try {
-    if (navigator.share) { await navigator.share(data); return; }
+    if (navigator.share) { await navigator.share({ title: document.title, url: location.href }); return; }
     await navigator.clipboard.writeText(location.href); toast("링크를 복사했어요");
-  } catch (_) { /* 사용자가 공유를 취소한 경우 */ }
+  } catch (_) { /* 공유 취소 */ }
 });
 function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("on"); setTimeout(() => t.classList.remove("on"), 1800); }
 
-/* 지표 */
-const upcoming = list.filter((s) => s.d >= now);
-[
-  [String(Object.keys(TRACKS).length), "정기 프로그램"],
-  [String(list.length), "봄학기 세션"],
-  ["월 1회", "프로그램별 진행"],
-  [String(upcoming.length), "남은 세션"]
-].forEach(([n, l]) => { const k = el("div", "kpi"); k.append(el("div", "n", n), el("div", "l", l)); $("kpis").append(k); });
-
-/* 다음 일정 */
-(function renderNext() {
-  const box = $("next");
-  const s = upcoming[0];
-  if (!s) {
-    box.append(el("div", "dday", "Fin."), (() => { const w = el("div", "what"); w.append(el("div", "k", "봄학기 프로그램 종료"), el("div", "t", "가을학기에 다시 만나요!")); return w; })());
-    return;
+/* D-day 카드 2개: 다음 일정, 그다음 일정 */
+(function renderDdays() {
+  const box = $("ddays");
+  const picks = upcoming.slice(0, 2);
+  if (!picks.length) {
+    const c = el("div", "card dday first"); const w = el("div");
+    w.append(el("div", "t", "봄학기 프로그램이 모두 끝났어요"), el("div", "m", "가을학기에 다시 만나요!"));
+    c.append(el("div", "n", "Fin."), w); box.append(c); return;
   }
-  const diff = Math.round((s.d - now) / 86400000);
-  const t = TRACKS[s.track];
-  const w = el("div", "what");
-  w.append(el("div", "k", "다음 일정 · " + t.name),
-           el("div", "t", s.title),
-           el("div", "m", `${s.d.getMonth() + 1}월 ${s.d.getDate()}일 (${WD[s.d.getDay()]}) ${s.time} · ${s.place || "장소 추후 공지"} · 리드 ${leadName(t)}`));
-  const go = el("a", "btn", "전체 일정 보기"); go.href = "#schedule";
-  box.append(el("div", "dday", diff === 0 ? "D-Day" : "D-" + diff), w, go);
+  picks.forEach((s, i) => {
+    const t = TRACKS[s.track]; const n = daysTo(s.d);
+    const c = el("div", "card dday" + (i === 0 ? " first" : ""));
+    const w = el("div");
+    const k = el("div", "k", (i === 0 ? "다음 일정 · " : "그다음 · ") + t.name); k.style.color = t.color;
+    w.append(k, el("div", "t", s.title), el("div", "m", `${fmt(s.d)} ${s.time} · ${place(s)} · 리드 ${leadName(t)}`));
+    c.append(el("div", "n", n === 0 ? "D-Day" : "D-" + n), w);
+    box.append(c);
+  });
+})();
+
+/* 학기 진행 막대 */
+(function renderProgress() {
+  const box = $("progress");
+  const first = list[0], last = list[list.length - 1];
+  const labels = el("div", "labels");
+  const mid = upcoming.length
+    ? (done === 0 ? `첫 일정까지 ${daysTo(first.d)}일` : `다음 일정까지 ${daysTo(upcoming[0].d)}일`)
+    : "봄학기 종료";
+  labels.append(el("span", null, `진행 ${done} / ${list.length}회`), el("span", null, mid),
+                el("span", null, `${first.d.getMonth() + 1}/${first.d.getDate()} 시작 → ${last.d.getMonth() + 1}/${last.d.getDate()} 데모데이`));
+  const bar = el("div", "bar"); const fill = el("i");
+  fill.style.width = Math.round((done / list.length) * 100) + "%";
+  bar.setAttribute("role", "progressbar"); bar.setAttribute("aria-valuemin", "0");
+  bar.setAttribute("aria-valuemax", String(list.length)); bar.setAttribute("aria-valuenow", String(done));
+  bar.setAttribute("aria-label", "봄학기 진행");
+  bar.append(fill); box.append(labels, bar);
+})();
+
+/* 지표 */
+[
+  [String(Object.keys(TRACKS).length), "개", "정기 프로그램", "정기 행사 · 강연 · AI · 독서"],
+  [String(list.length), "회", "봄학기 세션", "3월 – 6월"],
+  ["1", "회 / 월", "프로그램별 진행", "부담 없이 꾸준하게"],
+  [String(Object.keys(TRACKS).length), "명", "운영진 리드", "프로그램마다 1명"]
+].forEach(([n, unit, l, s]) => {
+  const k = el("div", "card kpi"); const nn = el("div", "n", n); nn.append(el("small", null, unit));
+  k.append(nn, el("div", "l", l), el("div", "s", s)); $("kpis").append(k);
+});
+
+/* 탭 4개: 프로그램별로 분리 */
+const keys = Object.keys(TRACKS);
+let current = keys.includes(location.hash.slice(1)) ? location.hash.slice(1) : keys[0];
+
+function renderTabs() {
+  const box = $("tabs"); box.replaceChildren();
+  keys.forEach((k) => {
+    const t = TRACKS[k];
+    const b = el("button", "tab"); b.type = "button"; b.id = "tab-" + k;
+    b.setAttribute("role", "tab"); b.setAttribute("aria-selected", String(k === current));
+    b.setAttribute("aria-controls", "panel"); b.tabIndex = k === current ? 0 : -1;
+    const dot = el("span", "dot"); dot.style.background = t.color;
+    b.append(dot, document.createTextNode(t.name));
+    b.addEventListener("click", () => select(k));
+    b.addEventListener("keydown", (e) => {
+      const i = keys.indexOf(k);
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        e.preventDefault();
+        const nk = keys[(i + (e.key === "ArrowRight" ? 1 : -1) + keys.length) % keys.length];
+        select(nk); $("tab-" + nk).focus();
+      }
+    });
+    box.append(b);
+  });
+}
+function select(k) {
+  current = k; history.replaceState(null, "", "#" + k);
+  renderTabs(); renderPanel();
+}
+function renderPanel() {
+  const t = TRACKS[current];
+  const panel = $("panel"); panel.replaceChildren();
+  panel.setAttribute("aria-labelledby", "tab-" + current);
+  panel.style.setProperty("--accent", t.color);
+
+  const head = el("div", "panel-head");
+  const left = el("div");
+  left.append(el("h2", null, t.name), el("p", null, t.desc));
+  const lead = el("div", "card lead");
+  const av = el("div", "avatar", t.lead.name ? t.lead.name.slice(0, 1) : "?"); av.style.color = t.color;
+  const who = el("div");
+  who.append(el("div", "k", "리드"), el("b", null, leadName(t)), el("span", "r", t.lead.role));
+  lead.append(av, who);
+  head.append(left, lead);
+
+  const rule = el("div", "rule");
+  const items = list.filter((s) => s.track === current);
+  [...t.rule, `총 ${items.length}회`].forEach((r) => rule.append(el("span", "pill", r)));
+
+  const grid = el("div", "sessions");
+  const nextOne = items.find((s) => s.d >= now);
+  items.forEach((s, i) => {
+    const isPast = s.d < now, isNext = s === nextOne;
+    const c = el("article", "card session" + (isPast ? " past" : "") + (isNext ? " next" : ""));
+    const date = el("div", "date");
+    date.append(el("div", "mo", (s.d.getMonth() + 1) + "월"), el("div", "d", String(s.d.getDate())), el("div", "w", WD[s.d.getDay()] + "요일"));
+    const body = el("div");
+    const n = daysTo(s.d);
+    body.append(el("span", "status", isPast ? "종료" : isNext ? (n === 0 ? "오늘" : "다음 · D-" + n) : (i + 1) + "회차"),
+                el("h3", null, s.title), el("p", "desc", s.desc));
+    const info = el("div", "info");
+    info.append(el("span", null, s.time), el("span", null, place(s)));
+    if ("speaker" in s) info.append(el("span", null, "연사 " + (s.speaker || "섭외 중")));
+    body.append(info);
+    c.append(date, body); grid.append(c);
+  });
+  panel.append(head, rule, grid);
+}
+
+/* 월별 한눈에 */
+(function renderMatrix() {
+  const tb = $("matrix");
+  const thead = el("thead"); const hr = el("tr");
+  hr.append(el("th", null, "프로그램"));
+  MONTHS.forEach((m) => hr.append(el("th", null, m + "월")));
+  thead.append(hr);
+  const tbody = el("tbody");
+  keys.forEach((k) => {
+    const t = TRACKS[k]; const tr = el("tr");
+    const th = el("th", null, t.name); th.style.color = t.color; th.scope = "row"; tr.append(th);
+    MONTHS.forEach((m) => {
+      const s = list.find((x) => x.track === k && x.d.getMonth() + 1 === m);
+      const td = el("td", s && s.d < now ? "past" : null);
+      if (s) { td.append(el("b", null, `${m}/${s.d.getDate()} (${WD[s.d.getDay()]})`), document.createTextNode(s.title)); }
+      else td.textContent = "—";
+      tr.append(td);
+    });
+    tbody.append(tr);
+  });
+  tb.append(thead, tbody);
 })();
 
 /* 소개 */
 CLUB.about.forEach((a, i) => {
-  const c = el("div", "card");
-  c.append(el("div", "num", "0" + (i + 1)), el("h3", null, a.h), el("p", null, a.p));
-  $("aboutCards").append(c);
+  const c = el("div", "card"); c.append(el("div", "num", "0" + (i + 1)), el("h3", null, a.h), el("p", null, a.p));
+  $("about").append(c);
 });
 
-/* 필터 칩 */
-function chip(key, label, color) {
-  const b = el("button", "chip"); b.type = "button"; b.dataset.key = key;
-  if (color) { const d = el("span", "dot"); d.style.background = color; b.append(d); }
-  b.append(document.createTextNode(label));
-  b.setAttribute("aria-pressed", String(key === filter));
-  b.addEventListener("click", () => { filter = key; renderChips(); renderMonths(); });
-  return b;
-}
-function renderChips() {
-  const box = $("chips"); box.replaceChildren(chip("all", "전체"));
-  for (const [k, t] of Object.entries(TRACKS)) box.append(chip(k, t.name, t.color));
-}
-
-/* 월별 */
-function renderMonths() {
-  const box = $("months"); box.replaceChildren();
-  for (const m of MONTHS) {
-    const items = list.filter((s) => s.d.getMonth() + 1 === m && (filter === "all" || s.track === filter));
-    const col = el("div", "month");
-    const h = el("h3", null, m + "월"); h.append(el("small", null, items.length + "개"));
-    col.append(h);
-    if (!items.length) col.append(el("div", "empty", "이 달에는 해당 일정이 없어요"));
-    for (const s of items) {
-      const t = TRACKS[s.track];
-      const row = el("div", "ev" + (s.d < now ? " past" : ""));
-      const d = el("div", "d"); d.append(el("b", null, String(s.d.getDate())), el("span", null, WD[s.d.getDay()] + "요일"));
-      const body = el("div");
-      const tag = el("div", "tag"); const dot = el("span", "dot"); dot.style.background = t.color;
-      tag.style.color = t.color; tag.append(dot, document.createTextNode(t.name));
-      body.append(tag, el("div", "ti", s.title),
-                  el("div", "me", `${s.time} · ${s.place || "장소 추후 공지"} · 리드 ${leadName(t)}`));
-      row.append(d, body); col.append(row);
-    }
-    box.append(col);
-  }
-}
-
-/* 트랙 & 리드 */
-for (const [k, t] of Object.entries(TRACKS)) {
-  const c = el("div", "track");
-  const bar = el("div", "bar"); bar.style.background = t.color;
-  const lead = el("div", "lead");
-  const av = el("div", "avatar", t.lead.name ? t.lead.name.slice(0, 1) : "?"); av.style.color = t.color;
-  const who = el("div", "who");
-  const nm = el("b", t.lead.name ? null : "tbd", leadName(t));
-  who.append(nm, el("span", null, t.lead.role));
-  lead.append(av, who);
-  const count = list.filter((s) => s.track === k).length;
-  c.append(bar, el("h3", null, t.name), el("p", null, t.desc), el("div", "sched", `${t.sched} · 총 ${count}회`), lead);
-  $("tracks").append(c);
-}
-
-renderChips();
-renderMonths();
+window.addEventListener("hashchange", () => { const k = location.hash.slice(1); if (keys.includes(k) && k !== current) select(k); });
+renderTabs();
+renderPanel();
 </script>
 </body>
 </html>
