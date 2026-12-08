@@ -174,7 +174,7 @@
                 border: 0; border-radius: var(--r); background: #fff; color: var(--ink); overflow-y: auto; }
   dialog.team:focus-visible { outline: none; }
   dialog.team::backdrop { background: rgba(0,0,0,.45); }
-  .team-head { display: flex; justify-content: space-between; gap: 16px; align-items: center; }
+  .team-head { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; }
   .team-head .badge { padding: 4px 12px; font-size: 13px; }
   .team-head h2 { display: inline; font-size: clamp(20px, 2.6vw, 24px); font-weight: 800; letter-spacing: -0.03em; margin: 0 0 0 10px; vertical-align: middle; }
   .team-head .sub { color: var(--ink-2); margin: 6px 0 0; font-size: 13px; }
@@ -182,67 +182,81 @@
   .x::before, .x::after { content: ""; position: absolute; left: 50%; top: 50%; width: 15px; height: 2px; background: var(--ink); }
   .x::before { transform: translate(-50%,-50%) rotate(45deg); } .x::after { transform: translate(-50%,-50%) rotate(-45deg); }
   .x:hover { border-color: var(--ink); }
-  .legend { display: none; gap: 12px; font-size: 11px; color: var(--ink-2); font-weight: 700; margin-top: 6px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 11px; color: var(--ink-2); font-weight: 700; margin-top: 6px; }
   .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: -1px; }
   .legend .l-ok { border: 2px solid var(--ink); } .legend .l-tbd { border: 2px solid var(--accent-main); } .legend .l-plan { border: 2px dashed var(--ink-3); }
-  .org { margin-top: 16px; display: flex; flex-direction: column; align-items: center; }
-  .org-root { background: var(--ink); color: #fff; border-radius: 999px; padding: 6px 20px; text-align: center; font-size: 14px; }
+  .legend .l-lead { width: auto; height: auto; border-radius: 4px; background: var(--accent-main); color: #fff; font-style: normal; font-size: 9px; padding: 0 4px; line-height: 14px; }
+
+  /* 윗줄: (빈칸) · K-Ventures → 회장 · 졸업생 지원(오른쪽 위) */
+  .org-top { display: grid; grid-template-columns: 1fr auto 1fr; gap: 16px; align-items: start; margin-top: 12px; }
+  .org-center { grid-column: 2; display: flex; flex-direction: column; align-items: center; }
+  .org-root { background: var(--ink); color: #fff; border-radius: 999px; padding: 5px 18px; text-align: center; font-size: 14px; }
   .org-root b { font-size: 15px; } .org-root span { font-size: 12px; color: #c9c9c9; font-weight: 600; margin-left: 6px; }
-  /* 루트 → 묶음 으로 내려오는 세로선 */
-  #orgGroups { width: 100%; }
-  .org-group { position: relative; margin-top: 22px; text-align: center; }
-  .org-group::before { content: ""; position: absolute; left: 50%; top: -22px; height: 22px; border-left: 2px solid var(--line-2); }
-  .org-label { display: inline-block; position: relative; padding: 2px 12px; border-radius: 999px; background: #fff; border: 1.5px solid var(--ink);
-               font-size: 12px; font-weight: 800; }
-  .org-label small { color: var(--ink-3); font-weight: 700; margin-left: 4px; }
-  .org-members { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 8px; }
-  .org-row { position: relative; display: flex; justify-content: center; align-items: flex-start; gap: 32px; margin-top: 22px; }
-  .org-row::before { content: ""; position: absolute; left: 50%; top: -22px; height: 22px; border-left: 2px solid var(--line-2); }
-  .org-row > .org-group { margin-top: 0; }
-  .org-row > .org-group::before { display: none; }
-  .org-row .org-members { flex-wrap: nowrap; }
-  .org-members .member { flex: 0 1 172px; }   /* 넓은 화면에서 한 줄에 6명 */
-  .org-group.g-head .org-label { background: var(--ink); color: #fff; }
-  .org-group.g-head .member { background: #fff; border: 2px solid var(--ink); }
-  .org-group.g-alumni .org-label { border-color: var(--line-2); color: var(--ink-2); }
-  .org-group.g-alumni .member { background: #fafafa; border-color: var(--line); }
-  /* 카드: 사진 왼쪽, 이름·소속·상태 오른쪽 */
-  .member { display: flex; align-items: center; gap: 10px; padding: 9px 12px; text-align: left; border-radius: 14px; min-width: 0; }
-  .member .txt { min-width: 0; }
-  .photo { width: 42px; height: 42px; border-radius: 50%; background: #fff; display: grid; place-items: center; flex: none;
-           font-size: 16px; font-weight: 800; color: var(--accent-main); overflow: hidden; border: 2px solid var(--line-2); }
+  .vline { width: 2px; height: 14px; background: var(--line-2); }
+  .head-card { display: flex; align-items: center; gap: 12px; padding: 10px 18px 10px 12px; border: 2px solid var(--ink); border-radius: 16px; background: #fff; }
+  .head-card .photo { width: 46px; height: 46px; font-size: 18px; }
+  .head-card b { display: block; font-size: 16px; line-height: 1.3; }
+  .head-card .role { font-size: 12px; font-weight: 800; color: var(--accent-main); }
+  .head-card .aff { font-size: 11px; color: var(--ink-2); font-weight: 700; }
+  .alumni-box { grid-column: 3; justify-self: end; width: 230px; padding: 10px 12px; border: 1.5px dashed var(--line-2); border-radius: 16px; background: #fafafa; }
+  .box-h { font-size: 12px; font-weight: 800; display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
+  .box-h small { color: var(--ink-3); font-weight: 700; font-size: 11px; }
+  .box-d { font-size: 11px; color: var(--ink-3); margin: 0 0 6px; line-height: 1.4; }
+
+  /* 아랫줄: 콘텐츠별 팀 5개 — 회장에서 내려오는 선과 가로 연결선 */
+  .org-teams { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 30px; }
+  .org-teams::before { content: ""; position: absolute; left: 50%; top: -30px; height: 16px; border-left: 2px solid var(--line-2); }
+  .org-teams::after { content: ""; position: absolute; left: 10%; right: 10%; top: -14px; border-top: 2px solid var(--line-2); }
+  .team-box { position: relative; background: var(--card); border-radius: 16px; padding: 12px 10px 10px; min-width: 0; }
+  .team-box::before { content: ""; position: absolute; left: 50%; top: -14px; height: 14px; border-left: 2px solid var(--line-2); }
+  .team-box .box-h { font-size: 13px; }
+  .team-box .box-h .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; vertical-align: 1px; }
+
+  /* 사람 한 줄: 사진(상태 테두리) · 이름/소속 · 리드 표시 */
+  .mrow { display: flex; align-items: center; gap: 8px; padding: 5px 4px; border-radius: 10px; min-width: 0; }
+  .mrow + .mrow { margin-top: 2px; }
+  .mrow.is-lead { background: #fff; }
+  .mrow .txt { min-width: 0; flex: 1; }
+  .mrow b { display: block; font-size: 13px; line-height: 1.3; letter-spacing: -0.02em; }
+  .mrow .aff { font-size: 10.5px; color: var(--ink-2); font-weight: 700; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tag { flex: none; font-size: 9.5px; font-weight: 800; border-radius: 4px; padding: 0 5px; line-height: 16px; }
+  .tag.t-lead { background: var(--accent-main); color: #fff; }
+  .tag.st { color: var(--ink-3); border: 1px dashed var(--line-2); }
+  .photo { width: 34px; height: 34px; border-radius: 50%; background: #fff; display: grid; place-items: center; flex: none;
+           font-size: 13px; font-weight: 800; color: var(--accent-main); overflow: hidden; border: 2px solid var(--line-2); }
   .photo img { width: 100%; height: 100%; object-fit: cover; }
-  .member.ok .photo { border-color: var(--ink); }
-  .member.tbd .photo { border-color: var(--accent-main); }
-  .member.plan .photo { border-style: dashed; border-color: var(--ink-3); }
-  .member b { display: block; font-size: 14px; line-height: 1.3; letter-spacing: -0.02em; }
-  .member .aff { font-size: 11px; font-weight: 700; color: var(--ink-2); line-height: 1.35; white-space: nowrap; }
-  .member .role { font-size: 11px; color: var(--accent-main); font-weight: 700; line-height: 1.3; }
-  .member .pill { display: inline-block; margin-top: 3px; font-size: 10px; padding: 0 7px; line-height: 16px; }
-  .member.tbd .pill { color: var(--accent-main); border-color: var(--accent-main); }
-  .member.ok .pill { background: var(--ink); color: #fff; border-color: var(--ink); }
-  .member.plan .pill { border-style: dashed; color: var(--ink-3); }
+  .ok .photo, .photo.ok { border-color: var(--ink); }
+  .tbd .photo { border-color: var(--accent-main); }
+  .plan .photo { border-style: dashed; border-color: var(--ink-3); }
+
+  @media (max-width: 960px) {
+    .org-teams { grid-template-columns: repeat(3, 1fr); row-gap: 12px; }
+    .org-teams::after, .team-box::before { display: none; }
+  }
   @media (max-width: 720px) {
     dialog.team { width: 100%; max-width: none; max-height: 94dvh; margin: auto 0 0; border-radius: var(--r) var(--r) 0 0;
-                  padding: 16px 14px calc(16px + env(safe-area-inset-bottom)); }
-    .team-head .badge { display: none; }
+                  padding: 16px 12px calc(14px + env(safe-area-inset-bottom)); }
+    .team-head .badge, .team-head .sub, .org-root, .vline, .box-d, .mrow .aff { display: none; }
     .team-head h2 { display: block; margin: 0; font-size: 19px; }
-    .org-root { display: none; }
-    .org-row { margin-top: 0; gap: 6px; } .org-row::before { display: none; }
-    .org-row .org-members .member { flex: none; width: calc((100vw - 28px - 18px) / 4); }
-    .team-head .sub { display: none; }
-    .legend { display: flex; }
-    .org { margin-top: 12px; }
-    .org-group { margin-top: 14px; } .org-group::before { display: none; }
-    /* 휴대폰: 한 줄에 4명, 사진 위·글자 아래의 작은 카드, 상태는 사진 테두리로 */
-    .org-members { gap: 6px; margin-top: 6px; }
-    .org-members .member { flex: 0 1 calc(25% - 5px); }
-    .member { flex-direction: column; gap: 4px; padding: 8px 2px; text-align: center; border-radius: 12px; }
-    .photo { width: 34px; height: 34px; font-size: 14px; }
-    .member b { font-size: 13px; }
-    .member .aff { font-size: 10px; }
-    .member .aff .k { display: none; }      /* 'KAIST' 는 빼고 과정명만 */
-    .member .pill, .member .role { display: none; }
+    .org-top { grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .org-center { grid-column: 1; align-items: stretch; }
+    .head-card { height: 100%; padding: 8px 10px; gap: 8px; }
+    .head-card .photo { width: 38px; height: 38px; font-size: 15px; }
+    .alumni-box { grid-column: 2; width: auto; justify-self: stretch; padding: 8px; }
+    .org-teams { gap: 6px; margin-top: 10px; }
+    .org-teams::before { display: none; }
+    .team-box { padding: 8px 5px 6px; border-radius: 12px; }
+    .team-box .box-h { font-size: 11.5px; line-height: 1.3; margin-bottom: 4px; }
+    .team-box .box-h small { display: none; }
+    .mrow { gap: 5px; padding: 3px 2px; }
+    .mrow b { font-size: 12px; }
+    .photo { width: 24px; height: 24px; font-size: 10px; border-width: 1.5px; }
+    .tag { font-size: 9px; padding: 0 3px; }
+    .tag.st { display: none; }
+    .mrow { position: relative; }
+    .mrow b { white-space: nowrap; }
+    .tag.t-lead { position: absolute; top: -6px; right: 2px; font-size: 8px; line-height: 12px; padding: 0 4px; }
+    .mrow.is-lead { margin-top: 6px; }
   }
 
   /* ===================== 모바일 전용 (폭 720px 이하) ===================== */
@@ -370,13 +384,20 @@
       <span class="badge">운영진 소개</span>
       <h2 id="teamH">K벤처스 운영진 조직도</h2>
       <p class="sub" id="teamNote"></p>
-      <div class="legend" aria-hidden="true"><span><i class="l-ok"></i>확정</span><span><i class="l-tbd"></i>섭외 중</span><span><i class="l-plan"></i>섭외 예정</span></div>
+      <div class="legend" aria-hidden="true"><span><i class="l-ok"></i>확정</span><span><i class="l-tbd"></i>섭외 중</span><span><i class="l-plan"></i>섭외 예정</span><span><i class="l-lead">리드</i>콘텐츠 리드</span></div>
     </div>
     <button class="x" id="teamClose" type="button" aria-label="닫기"></button>
   </div>
   <div class="org">
-    <div class="org-root"><b>K-Ventures</b><span>카이스트 창업 동아리 운영진</span></div>
-    <div id="orgGroups"></div>
+    <div class="org-top">
+      <div class="org-center">
+        <div class="org-root"><b>K-Ventures</b><span>카이스트 창업 동아리</span></div>
+        <div class="vline"></div>
+        <div id="orgHead"></div>
+      </div>
+      <div class="alumni-box" id="orgAlumni"></div>
+    </div>
+    <div class="org-teams" id="orgTeams"></div>
   </div>
 </dialog>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -393,26 +414,39 @@ const CLUB = {
   ]
 };
 
-/* 운영진 조직도. photo 에 사진 경로(예: "img/team/kwak.jpg")를 넣으면 사진이, 비워두면 이름 첫 글자가 보입니다.
-   group: "head"(회장) / "staff"(운영진) / "alumni"(졸업생 운영진) 묶음으로 나뉘어 보입니다.
-   status: "확정" / "섭외 중" / "섭외 예정". role 을 비워두면 '역할 협의 중' 으로 표시 */
+/* 운영진 조직도 ------------------------------------------------------------------
+   · TEAMS: 콘텐츠별 팀. track 이 있으면 그 프로그램 탭의 '리드' 칸에 팀 리드 이름이 자동으로 들어갑니다.
+   · members: group "head"(회장) / "staff"(운영진) / "alumni"(졸업생 지원).
+     staff 는 team 에 팀 key 를, 리드는 lead: true 를 넣으세요.
+   · status: "확정" / "섭외 중" / "섭외 예정"
+   · photo 에 사진 경로(예: "img/team/kwak.jpg")를 넣으면 사진이, 비워두면 이름 첫 글자가 보입니다. */
+const TEAMS = [
+  { key: "build", name: "빌더톤·행사팀",   does: "빌더톤 · OT · 스타트업 탐방 · 데모데이", track: "event", color: "var(--c-event)" },
+  { key: "talk",  name: "연사·대외협력팀", does: "연사 섭외 · VC·기관·선배 창업자 협력", track: "talk", color: "var(--c-talk)" },
+  { key: "ai",    name: "AI 스터디팀",     does: "AI 실습 커리큘럼 · 프로토타입 지원", track: "ai", color: "var(--c-ai)" },
+  { key: "book",  name: "독서모임팀",      does: "월 1권 선정 · 발제 · 토론 진행", track: "book", color: "var(--c-book)" },
+  { key: "net",   name: "네트워킹팀",      does: "원우·졸업생·창업자 교류 · 팀 매칭", color: "#7a3fb0" }
+];
 const TEAM = {
-  note: "운영진을 모시는 중입니다. 확정되면 역할과 사진을 이곳에 업데이트합니다.",
+  note: "콘텐츠마다 리드 1명이 맡아 운영합니다. 역할은 초안이며, 확정되면 사진과 함께 업데이트합니다.",
+  alumniNote: "졸업한 선배 원우가 멘토링·네트워크로 동아리를 지원합니다.",
   members: [
-    { name: "임동균", aff: "KAIST MBA",  role: "회장", group: "head", status: "확정", photo: "" },
-    { name: "유중경", aff: "KAIST IMBA", role: "", group: "staff", status: "확정", photo: "" },
-    { name: "곽범신", aff: "KAIST MBA",  role: "", group: "staff", status: "확정", photo: "" },
-    { name: "김현수", aff: "KAIST MBA",  role: "", group: "staff", status: "확정", photo: "" },
-    { name: "장래희", aff: "KAIST PMBA", role: "", group: "staff", status: "확정", photo: "" },
-    { name: "유용환", aff: "KAIST DFMBA", role: "", group: "staff", status: "확정", photo: "" },
-    { name: "정찬양", aff: "KAIST IMBA", role: "", group: "staff", status: "확정", photo: "" },
-    { name: "신윤재", aff: "KAIST IMBA", role: "", group: "staff", status: "확정", photo: "" },
-    { name: "조기원", aff: "KAIST PMBA", role: "", group: "staff", status: "섭외 예정", photo: "" },
-    { name: "이수련", aff: "KAIST IMMS", role: "", group: "staff", status: "섭외 예정", photo: "" },
-    { name: "이다솜", aff: "KAIST IMMS", role: "", group: "staff", status: "섭외 예정", photo: "" },
-    { name: "은혜",   aff: "KAIST IMMS", role: "", group: "staff", status: "섭외 예정", photo: "" },
-    { name: "김강",   aff: "KAIST IMBA 졸업", role: "", group: "alumni", status: "확정", photo: "" },
-    { name: "신선",   aff: "KAIST PMBA 졸업", role: "", group: "alumni", status: "섭외 예정", photo: "" }
+    { name: "임동균", aff: "KAIST MBA",  group: "head", role: "회장", status: "확정", photo: "" },
+
+    { name: "곽범신", aff: "KAIST MBA",   group: "staff", team: "build", lead: true, status: "확정", photo: "" },
+    { name: "유중경", aff: "KAIST IMBA",  group: "staff", team: "build", status: "확정", photo: "" },
+    { name: "김현수", aff: "KAIST MBA",   group: "staff", team: "talk", lead: true, status: "확정", photo: "" },
+    { name: "조기원", aff: "KAIST PMBA",  group: "staff", team: "talk", status: "섭외 예정", photo: "" },
+    { name: "유용환", aff: "KAIST DFMBA", group: "staff", team: "ai", lead: true, status: "확정", photo: "" },
+    { name: "이수련", aff: "KAIST IMMS",  group: "staff", team: "ai", status: "섭외 예정", photo: "" },
+    { name: "장래희", aff: "KAIST PMBA",  group: "staff", team: "book", lead: true, status: "확정", photo: "" },
+    { name: "이다솜", aff: "KAIST IMMS",  group: "staff", team: "book", status: "섭외 예정", photo: "" },
+    { name: "정찬양", aff: "KAIST IMBA",  group: "staff", team: "net", lead: true, status: "확정", photo: "" },
+    { name: "신윤재", aff: "KAIST IMBA",  group: "staff", team: "net", status: "확정", photo: "" },
+    { name: "은혜",   aff: "KAIST IMMS",  group: "staff", team: "net", status: "섭외 예정", photo: "" },
+
+    { name: "김강",   aff: "KAIST IMBA 졸업", group: "alumni", status: "확정", photo: "" },
+    { name: "신선",   aff: "KAIST PMBA 졸업", group: "alumni", status: "섭외 예정", photo: "" }
   ]
 };
 
@@ -431,6 +465,11 @@ const TRACKS = {
            desc: "한 달에 한 권, 창업·경영 고전을 읽고 우리 팀의 언어로 토론합니다.",
            lead: { name: "", role: "문화팀장" } }
 };
+/* 프로그램 탭의 '리드' 칸은 위 운영진 조직도의 팀 리드로 채움 */
+TEAMS.forEach((t) => {
+  const lead = TEAM.members.find((m) => m.team === t.key && m.lead);
+  if (t.track && TRACKS[t.track] && lead) TRACKS[t.track].lead = { name: lead.name, role: t.name + " 리드" };
+});
 
 /* 일정. date 는 YYYY-MM-DD. place 를 비워두면 '장소 추후 공지' 로 표시 */
 const SESSIONS = [
@@ -703,42 +742,53 @@ CLUB.about.forEach((a, i) => {
 (function team() {
   const dlg = $("team");
   $("teamNote").textContent = TEAM.note;
-  const groups = [
-    { key: "head", label: "회장" },
-    { key: "staff", label: "운영진" },
-    { key: "alumni", label: "졸업생 운영진" }
-  ];
-  /* 윗줄: 회장 · 졸업생 운영진 나란히 / 아랫줄: 운영진 */
-  const top = el("div", "org-row");
-  groups.forEach((g) => {
-    const ms = TEAM.members.filter((m) => (m.group || "staff") === g.key);
-    if (!ms.length) return;
-    const box = el("div", "org-group g-" + g.key);
-    const lab = el("div", "org-label", g.label);
-    if (g.key !== "head") lab.append(el("small", null, ms.length + "명"));
-    const grid = el("div", "org-members");
-    box.append(lab, grid);
-    if (g.key === "staff") $("orgGroups").append(box); else top.append(box);
-    ms.forEach((m) => addMember(grid, m));
-  });
-  if (top.children.length) $("orgGroups").prepend(top);
-  function addMember(grid, m) {
-    const st = m.status || "섭외 중";
-    const c = el("div", "card member " + (st === "확정" ? "ok" : st === "섭외 예정" ? "plan" : "tbd"));
+  const stCls = (st) => (st === "확정" ? "ok" : st === "섭외 예정" ? "plan" : "tbd");
+  function photo(m) {
     const ph = el("div", "photo");
     if (m.photo) { const img = el("img"); img.src = m.photo; img.alt = m.name + " 사진"; img.loading = "lazy"; ph.append(img); }
     else { ph.textContent = m.name.slice(0, 1); ph.setAttribute("aria-hidden", "true"); }
-    const txt = el("div", "txt");
-    const aff = el("div", "aff");
-    if (m.aff.startsWith("KAIST ")) { aff.append(el("span", "k", "KAIST "), document.createTextNode(m.aff.slice(6))); }
-    else aff.textContent = m.aff;
-    txt.append(el("b", null, m.name), aff);
-    if (m.role) txt.append(el("div", "role", m.role));
-    txt.append(el("span", "pill", st));
-    c.setAttribute("title", `${m.name} · ${m.aff}${m.role ? " · " + m.role : ""} · ${st}`);
-    c.append(ph, txt);
-    grid.append(c);
+    return ph;
   }
+  function row(m, roleText) {
+    const st = m.status || "섭외 중";
+    const r = el("div", "mrow " + stCls(st) + (m.lead ? " is-lead" : ""));
+    const txt = el("div", "txt");
+    txt.append(el("b", null, m.name), el("div", "aff", m.aff));
+    r.append(photo(m), txt);
+    if (m.lead) r.append(el("span", "tag t-lead", "리드"));
+    else if (st !== "확정") r.append(el("span", "tag st", st));
+    r.title = `${m.name} · ${m.aff}${roleText ? " · " + roleText : ""} · ${st}`;
+    return r;
+  }
+  /* 회장 */
+  TEAM.members.filter((m) => m.group === "head").forEach((m) => {
+    const c = el("div", "head-card " + stCls(m.status));
+    const p = photo(m); p.classList.add("ok");
+    const txt = el("div");
+    txt.append(el("div", "role", m.role || "회장"), el("b", null, m.name), el("div", "aff", m.aff));
+    c.append(p, txt); c.title = `${m.name} · ${m.aff} · ${m.role || "회장"} · ${m.status}`;
+    $("orgHead").append(c);
+  });
+  /* 졸업생 지원 (오른쪽 위) */
+  const al = TEAM.members.filter((m) => m.group === "alumni");
+  const ab = $("orgAlumni");
+  if (al.length) {
+    const h = el("div", "box-h", "졸업생 지원"); h.append(el("small", null, al.length + "명"));
+    ab.append(h, el("p", "box-d", TEAM.alumniNote));
+    al.forEach((m) => ab.append(row(m, "졸업생 지원")));
+  } else ab.remove();
+  /* 콘텐츠별 팀 */
+  TEAMS.forEach((t) => {
+    const ms = TEAM.members.filter((m) => m.group === "staff" && m.team === t.key)
+                           .sort((a, b) => (b.lead ? 1 : 0) - (a.lead ? 1 : 0));
+    const box = el("div", "team-box");
+    const h = el("div", "box-h"); const nm = el("span");
+    const dot = el("span", "dot"); dot.style.background = t.color; nm.append(dot, document.createTextNode(t.name));
+    h.append(nm, el("small", null, ms.length + "명"));
+    box.append(h, el("p", "box-d", t.does));
+    ms.forEach((m) => box.append(row(m, m.lead ? t.name + " 리드" : t.name)));
+    $("orgTeams").append(box);
+  });
   const open = () => { if (!dlg.open) dlg.showModal(); };
   ["teamBtn", "teamBtnM"].forEach((id) => $(id).addEventListener("click", open));
   $("teamClose").addEventListener("click", () => dlg.close());
