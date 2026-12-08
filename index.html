@@ -193,8 +193,8 @@
   .org-label small { color: var(--ink-3); font-weight: 700; margin-left: 4px; }
   .org-members { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 16px; text-align: center; }
   .org-members .member { flex: 0 1 260px; }   /* 한 줄에 3명, 묶음마다 같은 카드 폭 */
-  .org-group.alumni .org-label { border-color: var(--line-2); color: var(--ink-2); }
-  .org-group.alumni .member { background: #fafafa; border-color: var(--line); }
+  .org-group.g-alumni .org-label { border-color: var(--line-2); color: var(--ink-2); }
+  .org-group.g-alumni .member { background: #fafafa; border-color: var(--line); }
   .member { padding: 22px 16px 20px; }
   .photo { width: 88px; height: 88px; border-radius: 50%; margin: 0 auto 12px; background: #fff; display: grid; place-items: center;
            font-size: 30px; font-weight: 800; color: var(--accent-main); overflow: hidden; border: 1px solid var(--line); }
@@ -204,6 +204,10 @@
   .member .role { font-size: 12px; color: var(--ink-3); margin-top: 2px; }
   .member .pill { display: inline-block; margin-top: 10px; }
   .member.tbd .pill { color: var(--accent-main); border-color: var(--accent-main); }
+  .member.ok .pill { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .member.plan .pill { border-style: dashed; color: var(--ink-3); }
+  .org-group.g-head .org-label { background: var(--ink); color: #fff; }
+  .org-group.g-head .member { background: #fff; border: 2px solid var(--ink); }
   @media (max-width: 720px) {
     dialog.team { width: 100%; max-width: none; max-height: 92dvh; margin: auto 0 0; border-radius: var(--r) var(--r) 0 0;
                   padding: 22px 20px calc(24px + env(safe-area-inset-bottom)); }
@@ -361,19 +365,24 @@ const CLUB = {
 };
 
 /* 운영진 조직도. photo 에 사진 경로(예: "img/team/kwak.jpg")를 넣으면 사진이, 비워두면 이름 첫 글자가 보입니다.
-   role 을 비워두면 '역할 협의 중', confirmed 가 false 면 '섭외 중' 으로 표시.
-   alumni: true 인 사람은 아래 '졸업생 운영진' 묶음에 따로 보입니다. */
+   group: "head"(회장) / "staff"(운영진) / "alumni"(졸업생 운영진) 묶음으로 나뉘어 보입니다.
+   status: "확정" / "섭외 중" / "섭외 예정". role 을 비워두면 '역할 협의 중' 으로 표시 */
 const TEAM = {
   note: "운영진을 모시는 중입니다. 확정되면 역할과 사진을 이곳에 업데이트합니다.",
   members: [
-    { name: "곽범신", aff: "KAIST MBA",  role: "", photo: "", confirmed: false },
-    { name: "김현수", aff: "KAIST MBA",  role: "", photo: "", confirmed: false },
-    { name: "장래희", aff: "KAIST PMBA", role: "", photo: "", confirmed: false },
-    { name: "유용환", aff: "KAIST DFMBA", role: "", photo: "", confirmed: false },
-    { name: "정찬양", aff: "KAIST IMBA", role: "", photo: "", confirmed: false },
-    { name: "신윤재", aff: "KAIST IMBA", role: "", photo: "", confirmed: false },
-    { name: "김강",   aff: "KAIST IMBA 졸업", role: "", photo: "", confirmed: false, alumni: true },
-    { name: "신선",   aff: "KAIST PMBA 졸업", role: "", photo: "", confirmed: false, alumni: true }
+    { name: "임동균", aff: "KAIST MBA",  role: "회장", group: "head", status: "확정", photo: "" },
+    { name: "곽범신", aff: "KAIST MBA",  role: "", group: "staff", status: "섭외 중", photo: "" },
+    { name: "김현수", aff: "KAIST MBA",  role: "", group: "staff", status: "섭외 중", photo: "" },
+    { name: "장래희", aff: "KAIST PMBA", role: "", group: "staff", status: "섭외 중", photo: "" },
+    { name: "유용환", aff: "KAIST DFMBA", role: "", group: "staff", status: "섭외 중", photo: "" },
+    { name: "정찬양", aff: "KAIST IMBA", role: "", group: "staff", status: "섭외 중", photo: "" },
+    { name: "신윤재", aff: "KAIST IMBA", role: "", group: "staff", status: "섭외 중", photo: "" },
+    { name: "조기원", aff: "KAIST PMBA", role: "", group: "staff", status: "섭외 예정", photo: "" },
+    { name: "이수련", aff: "KAIST IMMS", role: "", group: "staff", status: "섭외 예정", photo: "" },
+    { name: "이다솜", aff: "KAIST IMMS", role: "", group: "staff", status: "섭외 예정", photo: "" },
+    { name: "은혜",   aff: "KAIST IMMS", role: "", group: "staff", status: "섭외 예정", photo: "" },
+    { name: "김강",   aff: "KAIST IMBA 졸업", role: "", group: "alumni", status: "확정", photo: "" },
+    { name: "신선",   aff: "KAIST PMBA 졸업", role: "", group: "alumni", status: "섭외 예정", photo: "" }
   ]
 };
 
@@ -381,7 +390,7 @@ const TEAM = {
 const TRACKS = {
   event: { name: "정기 행사", color: "var(--c-event)", rule: ["월 1회", "수요일 저녁 또는 토요일", "전 회원 참여"],
            desc: "OT부터 아이디어톤, 스타트업 탐방, 데모데이까지 동아리 전체가 함께하는 행사입니다.",
-           lead: { name: "", role: "회장 · 행사 총괄" } },
+           lead: { name: "임동균", role: "회장 · 행사 총괄" } },
   talk:  { name: "연사강연", color: "var(--c-talk)", rule: ["월 1회", "목요일 19:00", "강연 60분 + Q&A 30분"],
            desc: "창업자·투자자·딥테크 연구자를 초청해 직접 듣고 묻는 시간입니다.",
            lead: { name: "", role: "대외협력팀장" } },
@@ -665,25 +674,28 @@ CLUB.about.forEach((a, i) => {
   const dlg = $("team");
   $("teamNote").textContent = TEAM.note;
   const groups = [
-    { label: "운영진", alumni: false },
-    { label: "졸업생 운영진", alumni: true }
+    { key: "head", label: "회장" },
+    { key: "staff", label: "운영진" },
+    { key: "alumni", label: "졸업생 운영진" }
   ];
   groups.forEach((g) => {
-    const ms = TEAM.members.filter((m) => !!m.alumni === g.alumni);
+    const ms = TEAM.members.filter((m) => (m.group || "staff") === g.key);
     if (!ms.length) return;
-    const box = el("div", "org-group" + (g.alumni ? " alumni" : ""));
-    const lab = el("div", "org-label", g.label); lab.append(el("small", null, ms.length + "명"));
+    const box = el("div", "org-group g-" + g.key);
+    const lab = el("div", "org-label", g.label);
+    if (g.key !== "head") lab.append(el("small", null, ms.length + "명"));
     const grid = el("div", "org-members");
     box.append(lab, grid); $("orgGroups").append(box);
     ms.forEach((m) => addMember(grid, m));
   });
   function addMember(grid, m) {
-    const c = el("div", "card member" + (m.confirmed ? "" : " tbd"));
+    const st = m.status || "섭외 중";
+    const c = el("div", "card member " + (st === "확정" ? "ok" : st === "섭외 예정" ? "plan" : "tbd"));
     const ph = el("div", "photo");
     if (m.photo) { const img = el("img"); img.src = m.photo; img.alt = m.name + " 사진"; img.loading = "lazy"; ph.append(img); }
     else { ph.textContent = m.name.slice(0, 1); ph.setAttribute("aria-hidden", "true"); }
     c.append(ph, el("b", null, m.name), el("div", "aff", m.aff), el("div", "role", m.role || "역할 협의 중"),
-             el("span", "pill", m.confirmed ? "확정" : "섭외 중"));
+             el("span", "pill", st));
     grid.append(c);
   }
   const open = () => { if (!dlg.open) dlg.showModal(); };
