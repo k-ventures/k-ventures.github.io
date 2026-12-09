@@ -253,8 +253,9 @@
     .team-box, .alumni-box { padding: 8px 5px 6px; border-radius: 12px; }
     .box-h { font-size: 11.5px !important; line-height: 1.3; margin-bottom: 4px; padding: 0 2px; }
     .box-h small { display: none; }
-    .no-lead { font-size: 10px; padding: 3px 2px; }
-    .mrow { gap: 5px; padding: 3px 2px; }
+    .no-lead { font-size: 10px; padding: 1px 2px; }
+    .mrow { gap: 5px; padding: 2px; }
+    .mrow + .mrow { margin-top: 1px; }
     .mrow b { font-size: 12px; }
     .photo { width: 24px; height: 24px; font-size: 10px; border-width: 1.5px; }
     .tag { font-size: 9px; padding: 0 3px; }
@@ -432,7 +433,7 @@ const TEAM = {
   note: "콘텐츠마다 리드 1명이 맡아 운영합니다. 역할은 초안이며, 확정되면 사진과 함께 업데이트합니다.",
   alumniNote: "졸업한 선배 원우가 멘토링·네트워크로 동아리를 지원합니다.",
   members: [
-    { name: "임동균", aff: "KAIST MBA",  group: "head", role: "회장", team: "book", lead: true, status: "확정", photo: "" },
+    { name: "임동균", aff: "KAIST MBA",  group: "head", role: "회장", status: "확정", photo: "" },
 
     { name: "신윤재", aff: "KAIST IMBA",  group: "staff", team: "net", lead: true, status: "확정", photo: "" },
     { name: "곽범신", aff: "KAIST MBA",   group: "staff", team: "book", status: "확정", photo: "" },
@@ -441,7 +442,7 @@ const TEAM = {
     { name: "장래희", aff: "KAIST PMBA",  group: "staff", team: "talk", lead: true, status: "확정", photo: "" },
     { name: "유용환", aff: "KAIST DFMBA", group: "staff", team: "ai", status: "확정", photo: "" },
     { name: "조기원", aff: "KAIST PMBA",  group: "staff", team: "ai", lead: true, status: "섭외 예정", photo: "" },
-    { name: "이수련", aff: "KAIST IMMS",  group: "staff", team: "net", status: "섭외 예정", photo: "" },
+    { name: "이수련", aff: "KAIST IMMS",  group: "staff", team: "book", status: "섭외 예정", photo: "" },
     { name: "이다솜", aff: "KAIST IMMS",  group: "staff", team: "talk", status: "섭외 예정", photo: "" },
     { name: "은혜",   aff: "KAIST IMMS",  group: "staff", team: "net", status: "섭외 예정", photo: "" },
     { name: "정찬양", aff: "KAIST IMBA",  group: "staff", team: "fin", lead: true, status: "확정", photo: "" },
@@ -464,7 +465,7 @@ const TRACKS = {
            lead: { name: "", role: "학술팀장" } },
   book:  { name: "독서모임", color: "var(--c-book)", rule: ["월 1회", "금요일 19:00", "발제 1명 + 자유 토론"],
            desc: "한 달에 한 권, 창업·경영 고전을 읽고 우리 팀의 언어로 토론합니다.",
-           lead: { name: "", role: "문화팀장" } }
+           lead: { name: "", role: "독서모임팀 리드" } }
 };
 /* 프로그램 탭의 '리드' 칸은 위 운영진 조직도의 팀 리드로 채움 */
 TEAMS.forEach((t) => {
